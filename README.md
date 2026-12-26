@@ -2,7 +2,21 @@
 
 面向研发 / SRE 运维排障与 AI 工程知识库的 **Agentic Corrective RAG** 全栈智能问答系统。集成了 **混合检索（jieba BM25 + FAISS）**、**RRF 排序融合**、**Cross-Encoder 单 Sigmoid 校准精排**、**零泄露门控拒答**、**Pydantic 强校验工具调用与自修复**，以及零外部 CDN 依赖的 **4 视图交互式 Web 控制台**。
 
-![Agentic RAG Studio Evaluation Dashboard](docs/dashboard_preview.png)
+![Agentic RAG Studio 评测与分布总览](docs/dashboard_preview.png)
+
+> 完整部署、使用、自定义入库、环境变量与排障说明请查看：**[📖 使用手册（docs/USER_GUIDE.md）](docs/USER_GUIDE.md)**
+
+---
+
+## 界面实拍预览
+
+| 智能问答台（工具调用 + 引用高亮） | 知识库管理（60 篇 / 152 Chunks） |
+| :---: | :---: |
+| ![智能问答台](docs/chat_studio.png) | ![知识库管理](docs/kb_management.png) |
+
+| 评测与交互式阈值标定器（`0.35 → 0.73`） | 历史日志与 Pydantic 工具沙盒 |
+| :---: | :---: |
+| ![评测与阈值标定](docs/eval_dashboard.png) | ![历史日志与工具台](docs/history_tools.png) |
 
 ---
 
@@ -152,6 +166,13 @@ enterprise-agentic-rag/
 │   ├── reranker.py             # bge-reranker-base（Identity + 单次 Sigmoid）
 │   ├── agent_graph.py          # Agentic 状态机与 Pydantic 工具校验自修复
 │   └── app.py                  # FastAPI + SSE 后端服务
+├── docs/
+│   ├── USER_GUIDE.md           # 完整部署、使用与排障手册
+│   ├── chat_studio.png         # 智能问答台实拍
+│   ├── kb_management.png       # 知识库管理实拍
+│   ├── eval_dashboard.png      # 交互式阈值标定曲线实拍
+│   ├── dashboard_preview.png   # 三层分数分布与消融对比实拍
+│   └── history_tools.png       # 历史日志与工具台实拍
 ├── static/
 │   └── index.html              # Agentic RAG Studio v3 控制台（零外部 CDN）
 ├── tests/
