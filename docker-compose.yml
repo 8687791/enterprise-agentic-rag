@@ -1,0 +1,15 @@
+services:
+  agentic-rag:
+    build: .
+    container_name: enterprise-agentic-rag
+    ports:
+      - "8020:8020"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=qwen3.6:27b-mtp-q4_K_M
+      - RAG_RERANK_MIN_SIGMOID=0.73
+      - HF_ENDPOINT=https://hf-mirror.com
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data

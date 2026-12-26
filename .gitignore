@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Runtime & generated index / database
+data/rag_ops.db
+data/index/
+*.log
+
+# Local secrets / private SSH tunnel scripts
+.env
+.env.*
+.tunnel_cred.xml
+tunnel_forward.py
+launch_studio.ps1
+启动RAG问答系统.bat
+USER_MANUAL.md
+start_studio.sh
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
